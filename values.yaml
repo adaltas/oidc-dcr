@@ -1,4 +1,4 @@
-# Placeholder property to use when defining this chart as a depencency in an umbrela chart.
+# Placeholder property to use when defining this chart as a dependency in an umbrella chart.
 enabled: true
 # Image used to run the script, it embeds `curl`, `jq` and `kubectl`
 # In airgapped clusters, mirror the image and override the registry
@@ -12,7 +12,7 @@ image:
 # OIDC provider registration URL.
 # eg http://keycloak-http.keycloak.svc:80/auth/realms/my-realm/clients-registrations/openid-connect/
 registrationUrl: ""
-# DCR information use to build the JSON request
+# DCR information used to build the JSON request
 # redirect_uris is required when grant_types contains authorization_code or
 # implicit, or is omitted (authorization_code by default)
 request: {}
@@ -22,7 +22,7 @@ request: {}
 registrationToken:
   secretName: "" # Name of the Secret that holds the token
   secretKey: ""  # Key within the Secret (e.g. "token")
-# Informations use to call DCR API
+# Information used to call the DCR API
 tls:
   insecure: false # Call the DCR API using insecure option of the curl command
   certificate: "" # Provide a certificate to DCR job using an accessible secret
@@ -65,10 +65,10 @@ mapping:
   # This section defines the mapping between the keys in the DCR response and the keys in the chart output object.
   keyMapping:
     # The values starting with a "." are extracted from the DCR response (see technical reference below).
-    # For example, the value ".client_id" is interpreted using `jq` as `<DCR_Response_JSON> | .client_id` and will provide the newly register client id.
+    # For example, the value ".client_id" is interpreted using `jq` as `<DCR_Response_JSON> | .client_id` and will provide the newly registered client id.
     # Hard-coded values can also be set in this section if needed. This is useful to provide keys that are not included in the DCR response directly in the output secret.
     # For example, the issuer URL is not provided in the DCR response but is required for OIDC authentication, so it can be set directly in the keyMapping section.
-    # The user can add additionnal keys if needed or override the existing ones using the same mecanism.
+    # The user can add additional keys if needed or override the existing ones using the same mechanism.
     # --- TECHNICAL REFERENCE: KEYCLOAK DCR RESPONSE ---
     # This list details the fields returned by the Keycloak OIDC Registration API grouped by category.
     # [IDENTIFIERS & SECRETS]
@@ -98,7 +98,7 @@ mapping:
     # .require_pushed_authorization_requests: Whether PAR (RFC 9126) is mandatory.
     # .request_uris: Pre-registered list of URLs for Request Objects.
     # --------------------------------------------------
-    # e.g: for Headlamps
+    # e.g. for Headlamp
     # keyMapping:
     #   OIDC_CLIENT_ID: ".client_id"
     #   OIDC_CLIENT_SECRET: ".client_secret"
@@ -111,7 +111,7 @@ mapping:
   defaultKeys:
     # Client ID with various key formats to allow flexibility and to accommodate different naming conventions.
     client_id: ".client_id" # Extraction of the "client_id" value from the DCR response
-    client-id: ".client_id" # All the alternative key formats points to the first defined values
+    client-id: ".client_id" # All the alternative key formats point to the first defined values
     clientId: ".client_id"
     ClientId: ".client_id"
     ClientID: ".client_id"

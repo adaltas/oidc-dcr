@@ -5,7 +5,7 @@
   "properties": {
     "enabled": {
       "type": "boolean",
-      "description": "Placeholder property to use when defining this chart as a depencency in an umbrela chart."
+      "description": "Placeholder property to use when defining this chart as a dependency in an umbrella chart."
     },
     "image": {
       "type": "object",
@@ -278,7 +278,6 @@
             "oidcClientId": { "const": ".client_id" },
             "OIDC_CLIENT_ID": { "const": ".client_id" },
             "CLIENT_ID": { "const": ".client_id" },
-            "CLIENTID: ": { "const": ".client_id" },
             "Client_ID": { "const": ".client_id" },
             "client_secret": { "const": ".client_secret" },
             "client-secret": { "const": ".client_secret" },

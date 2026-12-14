@@ -29,7 +29,7 @@
     - The DCR related resources and the DCR job are created or executed before any other hook (if any)
     - The job is deleted if it still exists when the chart is upgraded or uninstalled
 */}}
-{{- define "hooks.ressources" -}}
+{{- define "hooks.resources" -}}
 # ArgoCD hooks
 "argocd.argoproj.io/hook": PreSync
 "argocd.argoproj.io/sync-wave": "-10"

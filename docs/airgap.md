@@ -7,7 +7,7 @@ The registration job runs the [`quay.io/adaltas/oidc-dcr-job`](https://quay.io/r
 Copy the image matching the chart version in the private registry of the cluster, for example with [`skopeo`](https://github.com/containers/skopeo):
 
 ```bash
-VERSION=0.4.0
+VERSION=0.6.0
 skopeo copy --all \
   docker://quay.io/adaltas/oidc-dcr-job:$VERSION \
   docker://registry.internal/adaltas/oidc-dcr-job:$VERSION

@@ -17,8 +17,8 @@ dependencies:
     version: 9.2.3
     repository: https://argoproj.github.io/argo-helm
   - name: oidc-dcr # Add oidc-dcr
-    version: 0.1.0
-    repository: "file://../oidc-dcr"
+    version: ">=0.5.0"
+    repository: oci://quay.io/adaltas
 ```
 
 ## Values file
@@ -50,7 +50,7 @@ A minimal configuration is required for the OIDC-DCR component to handle dynamic
 - The `registrationUrl` value must be set to the dynamic client registration URL provided by your OIDC identity provider.
 - The `request` key must be filled with the `redirect_uris` that indicates the Argo CD callback url (see example below).
 - The `secret` must be set to `argo-dcr` to match the target name used by the patch job in the next section.
-- The `useDefault` value needs to be set to `true` OR the `client_id` and `client_secret` values needs to be manually set to `.client_id` and `.client_secret`.
+- The `useDefault` value needs to be set to `true` OR the `client_id` and `client_secret` values need to be manually set to `.client_id` and `.client_secret`.
 
 ```yaml
 oidc-dcr:

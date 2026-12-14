@@ -13,7 +13,7 @@ The available fields in the DCR response are the following:
   - `.registration_client_uri`: Unique URL to read or modify this specific client.
   - `.registration_access_token`: Security token required to access the registration_client_uri.
 
-On top of those standard fields, the DCR response also includes keykloak-specific fields that can be mapped for more advanced use cases:
+On top of those standard fields, the DCR response also includes Keycloak-specific fields that can be mapped for more advanced use cases:
 
 - **FLOW CONFIGURATION**
   - `.redirect_uris`  

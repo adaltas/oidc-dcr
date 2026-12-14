@@ -7,7 +7,7 @@ metadata:
     {{- toYaml . | nindent 4 }}
   {{- end }}
   annotations:
-{{ include "hooks.ressources" . | indent 4 }}
+{{ include "hooks.resources" . | indent 4 }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -18,7 +18,7 @@ metadata:
     {{- toYaml . | nindent 4 }}
   {{- end }}
   annotations:
-{{ include "hooks.ressources" . | indent 4 }}
+{{ include "hooks.resources" . | indent 4 }}
 rules:
 - apiGroups: [""] # "" indicates the core API group
   resources: ["secrets"]
@@ -33,7 +33,7 @@ metadata:
     {{- toYaml . | nindent 4 }}
   {{- end }}
   annotations:
-{{ include "hooks.ressources" . | indent 4 }}
+{{ include "hooks.resources" . | indent 4 }}
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role

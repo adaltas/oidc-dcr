@@ -3,7 +3,7 @@
 The Helm chart is configured with the following properties.
 
 - `enabled`  
-  Placeholder property to use when defining this chart as a depencency in an umbrela chart.
+  Placeholder property to use when defining this chart as a dependency in an umbrella chart.
 
 - `image`  
   The image used to run the registration script. It embeds `curl`, `jq` and `kubectl`, nothing is downloaded when the job starts. See [Airgapped clusters](./airgap.md).
@@ -22,12 +22,19 @@ The Helm chart is configured with the following properties.
   - `useDefault`  
     Controls the key generation for the output object. If set to `true`, all alias keys defined in the `defaultKeys` section will be injected into the secret (default option). If `false`, only custom keys defined manually will be included. It is possible to set custom keys while keeping the default ones by setting `useDefault` to `true`. In this case, the custom keys will overwrite the default ones if they share the same name.
   - `keyMapping`  
-    Defines custom mappings between the DCR response fields and the keys in the Kubernetes Secret. The keys represent the desired field names in the output secret, while the values specify how to extract or define the corresponding values from the DCR response. Values starting with a dot (`.`) are **Dynamic Fields**. They are interpreted as `jq` filters applied directly to the DCR JSON response (e.g., `.client_id` ==> `jq | .client_id`). Values without a leading dot are **Static Fields** and are written directly as hard-coded strings.
+    Defines custom mappings between the DCR response fields and the keys in the Kubernetes Secret. The keys represent the desired field names in the output secret, while the values specify how to extract or define the corresponding values from the DCR response. Values starting with a dot (`.`) are **Dynamic Fields**. They name a top-level field of the DCR JSON response (e.g., `.client_id` is replaced by the registered client ID). Nested paths and other `jq` filters are not supported. Values without a leading dot are **Static Fields** and are written directly as hard-coded strings.
   - `defaultKeys`  
     A pre-defined set of common mappings in different naming conventions to provide a "ready to use" configuration for the most common use cases.
 
 - `registrationUrl`  
   The OIDC provider registration URL used to process the dynamic registration.
+
+- `registrationToken`  
+  Bearer token for authenticated registration, such as a Keycloak initial access token. Leave it empty for an anonymous registration.
+  - `secretName`  
+    Name of an existing Secret of the release namespace holding the token. When set, the Job mounts the Secret and sends the token in the `Authorization: Bearer` header of the registration request. (Default: `""`)
+  - `secretKey`  
+    Key of the token in the Secret. (Default: `token`)
 
 - `ttlSeconds`  
   Time-to-live duration (in seconds) to preserve the Kubernetes Job, and the logs of its pod, after it finishes, for debugging purposes. `0` deletes the Job as soon as it finishes. (Default: `0`)
@@ -48,7 +55,7 @@ The Helm chart is configured with the following properties.
     Maximum duration of the wait, in seconds. Providers such as Keycloak with its "Trusted Hosts" client registration policy reverse-resolve the IP of the caller. The headless Service publishes the pod as soon as it has an IP, but the record takes a few seconds to appear. The registration script polls the reverse DNS of the pod IP every second until it resolves, then registers the client. When no record shows up in time, the script fails with exit code `2`, and the Job retries according to `backoffLimit`. `0` disables the wait. (Default: `60`)
 
 - `request`  
-  The JSON payload sent to the OIDC identity provider during registration is defined under the `request` section. It supports all the standard fields defined in the OpenID Connect Dynamic Client Registration specification, as well as some Keycloak-specific extensions. The most common fields are:
+  The JSON payload sent to the OIDC identity provider during registration is defined under the `request` section. It is only used by the first registration, see [Chart execution](../README.md#chart-execution). It supports all the standard fields defined in the OpenID Connect Dynamic Client Registration specification, as well as some Keycloak-specific extensions. The most common fields are:
   - `application_type`  
     Kind of the application. Supported values are `native` or `web`. (Default: `"web"`)
   - `client_name`  
@@ -65,15 +72,15 @@ The Helm chart is configured with the following properties.
     URL of the home page of the client application. (Default: `""`)
   - `token_endpoint_auth_method`  
     Authentication method used by the client at the token endpoint. Supported values include `client_secret_basic`, `client_secret_post`, `client_secret_jwt`, `private_key_jwt`, and `none`. Using none creates a public client (client without secret) (Default: `client_secret_basic`)
-  - `scope`
+  - `scope`  
     Space-separated list of OAuth 2.0 scopes that the client restricts itself to using. (when not specified, the provider may assign all the default client scopes)
 
-- `tls`
-  Use of TLS in client creation via the DCR API.
-  - `insecure`
+- `tls`  
+  Use of TLS in client creation via the DCR API. `insecure` and `certificate` are mutually exclusive, and both require an `https` registration URL.
+  - `insecure`  
     Use the `insecure` option of the `curl` command. Supported values are `true` or `false`. (Default: `false`)
-  - `certificate`
-    Mount a secret into DCR jobs. Value needs to match the name of an accessible secret.
+  - `certificate`  
+    Name of an existing Secret of the release namespace holding the CA certificate of the provider in its `ca.crt` key. It is mounted into the Job and passed to `curl` with the `--cacert` option. (Default: `""`)
 
 - `secret`  
   Control the name for the created Kubernetes Secret. If left empty, the Helm release name is used.
@@ -93,4 +100,4 @@ The Helm chart is configured with the following properties.
 
 ## Keycloak Notes
 
-Some DCR fields are not supported by Keybase (e.g., `contacts`). Those fields can still be included in the `request` section but will be ignored by Keycloak and won't be present in the response.
+Some DCR fields are not supported by Keycloak (e.g., `contacts`). Those fields can still be included in the `request` section but will be ignored by Keycloak and won't be present in the response.

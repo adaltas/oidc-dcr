@@ -1,8 +1,8 @@
 # Headlamp Example
 
-The official Headlamp chart is configured to OIDC information from an external secret stored in the same namespace. The properties stored in the secret are converted into environment variables. The name of the properties are not configured. The OIDC DCR chart is configured to write the expected properties.
+The official Headlamp chart is configured to read the OIDC information from an external secret stored in the same namespace. The properties stored in the secret are converted into environment variables. The names of the properties are not configured. The OIDC DCR chart is configured to write the expected properties.
 
-The umbrella chart `Chart.yaml` declares keycloack and the OIDC DCR dependencies.
+The umbrella chart `Chart.yaml` declares the OIDC DCR and Headlamp dependencies.
 
 ```yaml
 apiVersion: v2
@@ -10,14 +10,14 @@ name: headlamp
 version: 1.0.0
 dependencies:
   - name: oidc-dcr
-    version: 0.1.0
-    repository: file://../oidc-dcr
+    version: ">=0.5.0"
+    repository: oci://quay.io/adaltas
   - name: headlamp
     version: 0.30.1
     repository: https://kubernetes-sigs.github.io/headlamp
 ```
 
-The values for a Headlamp deployment with Keycloak as OIDC provider is defined.
+The values for a Headlamp deployment with Keycloak as OIDC provider are defined.
 
 ```yaml
 headlamp:
@@ -26,10 +26,10 @@ headlamp:
     oidc:
       secret:
         create: false
-        name: dcr
+        name: headlamp-secret
       externalSecret:
         enabled: true
-        name: dcr
+        name: headlamp-secret
   #...
 oidc-dcr:
   registrationUrl: http://keycloak-http.keycloak.svc:80/auth/realms/adaltas/clients-registrations/openid-connect/
